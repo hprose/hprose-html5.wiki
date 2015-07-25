@@ -1,4 +1,4 @@
-Hprose for HTML5 2.0 新增了许多特征：
+Hprose 2.0 for HTML5 新增了许多特征：
 
 1. 增加了数据推送的支持。
 2. oneway 调用支持。
