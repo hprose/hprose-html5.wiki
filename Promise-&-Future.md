@@ -24,7 +24,6 @@ hprose 中提供了多种方法来创建 Future/Promise 对象。为了方便讲
 ### 创建一个待定（pending）状态 promise 对象
 
 ```javascript
-var hprose = require('hprose');
 var Future =  hprose.Future;
 var promise = new Future();
 ```
@@ -34,7 +33,6 @@ var promise = new Future();
 ### 创建一个成功（fulfilled）状态的 promise 对象
 
 ```javascript
-var hprose = require('hprose');
 var Future =  hprose.Future;
 var promise = new Future(function() { return 'hprose'; });
 promise.then(function(value) {
@@ -47,7 +45,6 @@ promise.then(function(value) {
 ### 创建一个失败（rejected）状态的 promise 对象
 
 ```javascript
-var hprose = require('hprose');
 var Future =  hprose.Future;
 var promise = new Future(function() { throw 'hprose'; });
 promise.catch(function(reason) {
@@ -73,7 +70,6 @@ promise.catch(function(reason) {
 ### 创建一个成功（fulfilled）状态的 promise 对象
 
 ```javascript
-var hprose = require('hprose');
 var Future =  hprose.Future;
 var promise = Future.value('hprose'); // 换成 Future.resolve('hprose') 效果一样
 promise.then(function(value) {
@@ -86,7 +82,6 @@ promise.then(function(value) {
 ### 创建一个失败（rejected）状态的 promise 对象
 
 ```javascript
-var hprose = require('hprose');
 var Future =  hprose.Future;
 var promise = Future.error('hprose'); // 换成 Future.reject('hprose') 效果一样
 promise.catch(function(reason) {
@@ -109,7 +104,6 @@ Future.sync(computation)
 这里“同步”的意思是指 `computation` 的执行是同步执行的。而通过 `Future` 构造器创建 `promise` 对象时，`computation` 是异步执行的。为了可以更好地理解这一点，我们来看一个具体的例子：
 
 ```javascript
-var hprose = require('hprose');
 var Future =  hprose.Future;
 
 function async() {
@@ -184,7 +178,6 @@ function() { return value; };
 我们来看下面这个例子：
 
 ```javascript
-var hprose = require('hprose');
 var Future =  hprose.Future;
 
 function normal() {
@@ -235,7 +228,6 @@ delayed();
 ## 通过 Completer 来创建 promise 对象
 
 ```javascript
-var hprose = require('hprose');
 var Completer =  hprose.Completer;
 
 var completer = new Completer();
@@ -268,13 +260,9 @@ hprose 提供了 ECMAScript 6 的 `Promise`对象的兼容实现。
 
 具体使用方式可以直接参见该文档：[MDN: Promise](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 
-这里就不再重复了。唯一需要注意的是，如果需要在所有平台上都能使用，需要包含一下 hprose 的包：
+这里就不再重复了。
 
-```javascript
-require('hprose');
-```
-
-该包里面已经自动创建了全局的 `Promise` 实现，如果检测已有内置实现或者其它第三方实现的话，将不会替换成 hprose 版本的。
+hprose-html5.js 里面已经自动创建了全局的 `Promise` 实现，如果检测已有内置实现或者其它第三方实现的话，将不会替换成 hprose 版本的。
 
 使用该方式创建的 `promise` 对象，你应该只使用 ECMAScript 6 文档中记载的 API，而不能使用本文档中的大部分 API。因此，在使用 hprose 时，并不推荐使用此方式创建 `promise` 对象。
 
@@ -294,17 +282,6 @@ require('hprose');
   * `promise`
   * `resolve(value)`
   * `reject(reason)`
-
-因此你可以直接使用以下方式来进行测试：
-
-```javascript
-var hprose = require("hprose");
-var promisesAplusTests = require("promises-aplus-tests");
-
-promisesAplusTests(hprose, function (err) {
-    // All done; output is in the console. Or check `err` for number of failures.
-});
-```
 
 当然，这套接口不仅仅可以用来测试。你也可以用于实际用途。
 
@@ -348,7 +325,6 @@ promisesAplusTests(hprose, function (err) {
 该方法是 `catch` 的增强版，它具有两个参数，第一个参数 `onRejected` 跟 `catch` 方法相同，第二个参数是一个测试函数。当该测试函数省略时，它的效果跟 `catch` 方法相同。例如：
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var p = Future.reject(new TypeError('typeError'));
@@ -412,7 +388,6 @@ this is a type error
 有时候，你不但想要在成功（fulfilled）时执行某段代码，而且在失败（rejected）时也想执行这段代码，那你可以使用 `whenComplete` 方法。该方法的参数为一个无参回调函数。该方法执行后会返回一个新的 `promise` 对象，除非在回调函数中抛出异常，否则返回的 `promise` 对象的值跟原 `promise` 对象的值相同。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var p1 = Future.resolve('resolve hprose');
@@ -500,7 +475,6 @@ Future.join([arg1[, arg2[, arg3...]]]);
 该方法的功能同 `all` 方法类似，但它与 `all` 方法的参数不同，我们来举例看一下它们的差别：
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var promise = Future.resolve(3);
@@ -552,7 +526,6 @@ Future.settle(array)
 例如：
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var p1 = Future.resolve(3);
@@ -584,7 +557,6 @@ Future.attempt(handler[, arg1[, arg2[, arg3...]]]);
 `attempt` 方法的作用是异步执行 `handler` 函数并返回一个包含执行结果的 `promise` 对象，`handler` 的参数分别为 `arg1`, `arg2`, `arg3` ...。参数可以是普通值，也可以是 `promise` 对象，如果是 `promise` 对象，则等待其变为成功（fulfilled）状态时再将其成功值代入 `handler` 函数。如果变为失败（rejected）状态，`attempt` 返回的 `promise` 对象被设置为该失败原因。如果参数中，有多个 `promise` 对象变为失败（rejected）状态，则第一个变为失败状态的 `promise` 对象的失败原因被设置为 `attempt` 返回的 `promise` 对象的失败原因。当参数中的 `promise` 对象都变为成功（fulfilled）状态时，`handler` 函数才会执行，如果在 `handler` 执行的过程中，抛出了异常，则该异常作为 `attempt` 返回的 `promise` 对象的失败原因。如果没有异常，则 `handler` 函数的返回值，作为 `attempt` 返回的 `promise` 对象的成功值。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 function add(a, b) {
@@ -618,7 +590,6 @@ Future.run(handler[, thisArg[, arg1[, arg2[, arg3...]]]]);
 例如：
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 function add(a, b) {
@@ -647,7 +618,6 @@ Future.wrap(handler[, thisArg]);
 `wrap` 方法返回一个包装好的函数，该函数的执行方式跟使用 `Future.run` 的效果一样。例如：
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var add = Future.wrap(function(a, b) {
@@ -678,7 +648,6 @@ Future.forEach(array, callback[, thisArg])
 该方法你可以认为是 `Array.forEach` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 function logArrayElements(element, index, array) {
@@ -708,7 +677,6 @@ Future.every(array, callback[, thisArg])
 该方法你可以认为是 `Array.every` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -746,7 +714,6 @@ Future.some(array, callback[, thisArg])
 该方法你可以认为是 `Array.some` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -785,7 +752,6 @@ Future.filter(array, callback[, thisArg])
 该方法你可以认为是 `Array.filter` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -818,7 +784,6 @@ Future.map(array, callback[, thisArg])
 该方法你可以认为是 `Array.map` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -850,7 +815,6 @@ Future.reduce(array, callback[, initialValue])
 `initialValue` 的值也可以是一个 `promise` 对象。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -887,7 +851,6 @@ Future.reduceRight(array, callback[, initialValue])
 `initialValue` 的值也可以是一个 `promise` 对象。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -922,7 +885,6 @@ Future.prototype.timeout(duration[, reason])
 创建一个新的 `promise` 对象，当超过设定的时间 `duration`（单位毫秒），源 `promise` 对象如果还未被设置为成功（fulfilled）或失败（rejected），则新的 `promise` 对象被设置为一个 `TimeoutError` 或者自定义的 `reason`。否则，其值跟源 `promise` 相同。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var add = Future.wrap(function(a, b) {
@@ -955,7 +917,6 @@ Future.prototype.delay(duration)
 创建一个新的 `promise` 对象，当经过 `duration` 毫秒后，该 `promise` 对象的值将被设置为跟源 `promise` 对象相同的成功值。如果源 `promise` 对象被设置为失败（rejected）状态，新的 `promise` 对象将立即被设为相同的失败原因，而无等待。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var add = Future.wrap(function(a, b) {
@@ -1050,7 +1011,6 @@ promise.set(key, value);
 下面我们来看一个例子：
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 function User() {
@@ -1114,7 +1074,6 @@ Future.prototype.apply(method[, args])
 例如：
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -1154,7 +1113,6 @@ Future.prototype.call(method[, arg1[, arg2[, arg3...]]])
 与上面的 `apply` 方法类似，唯一不同的是参数。看下面的例子：
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -1185,7 +1143,6 @@ Future.prototype.bind(methods[, arg1[, arg2[, arg3...]]])
 `bind` 方法可以将当前 `promise` 对象所包含的成功值上的一个或多个方法及其参数绑定到当前的 `promise` 对象上。其中参数可以是 `promise` 对象，且绑定之后的方法在调用时也支持 `promise` 对象参数，返回值也为 `promise` 对象。例如：
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -1234,7 +1191,6 @@ Future.prototype.forEach(callback[, thisArg])
 该方法是 `Array.prototype.forEach` 的 `promise` 版本。它与 `Array.prototype.forEach` 的区别跟 `Future.forEach` 和 `Array.forEach` 的区别相同。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 function logArrayElements(element, index, array) {
@@ -1265,7 +1221,6 @@ Future.prototype.every(callback[, thisArg])
 该方法是 `Array.prototype.every` 的 `promise` 版本。它与 `Array.prototype.every` 的区别跟 `Future.every` 和 `Array.every` 的区别相同。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -1304,7 +1259,6 @@ Future.prototype.some(callback[, thisArg])
 该方法是 `Array.prototype.some` 的 `promise` 版本。它与 `Array.prototype.some` 的区别跟 `Future.some` 和 `Array.some` 的区别相同。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -1343,7 +1297,6 @@ Future.prototype.filter(callback[, thisArg])
 该方法是 `Array.prototype.filter` 的 `promise` 版本。它与 `Array.prototype.filter` 的区别跟 `Future.filter` 和 `Array.filter` 的区别相同。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -1373,7 +1326,6 @@ Future.prototype.map(callback[, thisArg])
 该方法是 `Array.prototype.map` 的 `promise` 版本。它与 `Array.prototype.map` 的区别跟 `Future.map` 和 `Array.map` 的区别相同。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -1402,7 +1354,6 @@ Future.prototype.reduce(callback[, initialValue])
 该方法是 `Array.prototype.reduce` 的 `promise` 版本。它与 `Array.prototype.reduce` 的区别跟 `Future.reduce` 和 `Array.reduce` 的区别相同。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
@@ -1437,7 +1388,6 @@ Future.prototype.reduceRight(callback[, initialValue])
 该方法是 `Array.prototype.reduceRight` 的 `promise` 版本。它与 `Array.prototype.reduceRight` 的区别跟 `Future.reduceRight` 和 `Array.reduceRight` 的区别相同。
 
 ```javascript
-var hprose = require('hprose');
 var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
