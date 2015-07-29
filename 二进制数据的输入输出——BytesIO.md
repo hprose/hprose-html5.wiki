@@ -4,7 +4,7 @@ JavaScript 中提供了 `ArrayBuffer` 和 `Uint8Array` 等 `TypedArray` 可以�
 
 为方便操作二进制数据，hprose 提供了一个 `BytesIO` 对象。`BytesIO` 是一个可自动伸缩的，可流式读写数据的工具类。
 
-该工具类还可以对 String、ArrayBuffer、Uint8Array 进行快速的相互转换。
+该工具类还可以对 `String`、`ArrayBuffer`、`Uint8Array` 进行快速的相互转换。
 
 # 创建 BytesIO 对象
 
