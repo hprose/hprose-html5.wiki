@@ -300,7 +300,7 @@ function loghandler(request, context, next) {
     });
     return response;
 }
-var client = hprose.Client.create("http://www.example.com/example/", ['hello']);
+var client = hprose.Client.create("http://www.hprose.com/example/", ['hello']);
 client.beforeFilter.use(loghandler);
 client.hello("world", function(result) {
     console.log(result);
