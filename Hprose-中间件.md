@@ -99,10 +99,10 @@ function(name, args, context, next) {
 function loghandler(name, args, context, next) {
     console.log("before invoke:", name, args);
     var result = next(name, args, context);
-    console.log("after invoke:", name, args, result);
+    console.log("after invoke:", name, args, result.inspect());
     return result;
 }
-var client = hprose.Client.create("http://www.example.com/example/", ['hello']);
+var client = hprose.Client.create("http://www.hprose.com/example/", ['hello']);
 client.use(loghandler);
 client.hello("world", function(result) {
     console.log(result);
@@ -112,9 +112,9 @@ client.hello("world", function(result) {
 **客户端输出**
 >
 ```
-before invoke: hello [ 'world' ]
-after invoke: hello [ 'world' ] { state: 'pending' }
-Hello world!
+before invoke: hello ["world"]
+after invoke: hello ["world"] Object {state: "pending"}
+Hello world
 ```
 >
 
@@ -131,7 +131,7 @@ Hello world!
 function loghandler(name, args, context, next) {
     console.log("before invoke:", name, args);
     var result = next(name, args, context);
-    console.log("after invoke:", name, args, result);
+    console.log("after invoke:", name, args, result.inspect());
     return result;
 }
 var cache = {};
@@ -172,16 +172,16 @@ client.hello("no cache world", function(result) {
 **客户端输出**
 >
 ```
-before invoke: hello [ 'cache world' ]
-after invoke: hello [ 'cache world' ] { state: 'pending' }
-before invoke: hello [ 'no cache world' ]
-after invoke: hello [ 'no cache world' ] { state: 'pending' }
-before invoke: hello [ 'no cache world' ]
-after invoke: hello [ 'no cache world' ] { state: 'pending' }
-Hello cache world!
-Hello cache world!
-Hello no cache world!
-Hello no cache world!
+before invoke: hello ["cache world"]
+after invoke: hello ["cache world"] Object {state: "pending"}
+before invoke: hello ["no cache world"]
+after invoke: hello ["no cache world"] Object {state: "pending"}
+before invoke: hello ["no cache world"]
+after invoke: hello ["no cache world"] Object {state: "pending"}
+Hello no cache world
+Hello cache world
+Hello cache world
+Hello no cache world
 ```
 >
 
@@ -245,89 +245,13 @@ log(r1, r2, r3);
 
 >
 ```
-before invoke: [ { args: [ 'world 1' ],
-    name: 'hello',
-    context: 
-     { mode: 0,
-       byref: false,
-       simple: false,
-       onsuccess: undefined,
-       onerror: undefined,
-       useHarmonyMap: false,
-       client: [Object],
-       userdata: {} },
-    resolve: [Function],
-    reject: [Function] },
-  { args: [ 'world 2' ],
-    name: 'hello',
-    context: 
-     { mode: 0,
-       byref: false,
-       simple: false,
-       onsuccess: undefined,
-       onerror: undefined,
-       useHarmonyMap: false,
-       client: [Object],
-       userdata: {} },
-    resolve: [Function],
-    reject: [Function] },
-  { args: [ 'world 3' ],
-    name: 'hello',
-    context: 
-     { mode: 0,
-       byref: false,
-       simple: false,
-       onsuccess: undefined,
-       onerror: undefined,
-       useHarmonyMap: false,
-       client: [Object],
-       userdata: {} },
-    resolve: [Function],
-    reject: [Function] } ]
-after invoke: [ { args: [ 'world 1' ],
-    name: 'hello',
-    context: 
-     { mode: 0,
-       byref: false,
-       simple: false,
-       onsuccess: undefined,
-       onerror: undefined,
-       useHarmonyMap: false,
-       client: [Object],
-       userdata: {} },
-    resolve: [Function],
-    reject: [Function] },
-  { args: [ 'world 2' ],
-    name: 'hello',
-    context: 
-     { mode: 0,
-       byref: false,
-       simple: false,
-       onsuccess: undefined,
-       onerror: undefined,
-       useHarmonyMap: false,
-       client: [Object],
-       userdata: {} },
-    resolve: [Function],
-    reject: [Function] },
-  { args: [ 'world 3' ],
-    name: 'hello',
-    context: 
-     { mode: 0,
-       byref: false,
-       simple: false,
-       onsuccess: undefined,
-       onerror: undefined,
-       useHarmonyMap: false,
-       client: [Object],
-       userdata: {} },
-    resolve: [Function],
-    reject: [Function] } ] { state: 'pending' }
-Hello world 1! Hello world 2! Hello world 3!
+before invoke: [Object, Object, Object]
+after invoke: [Object, Object, Object] Object {state: "pending"}
+Hello world 1 Hello world 2 Hello world 3
 ```
 >
 
-这段输出比较长，这里就不需要解释了。
+这段输出这里就不需要解释了。
 
 这里有一点要注意，那就是批处理调用中间件使用：`client.batch.use` 方法来添加，该方法也支持链式调用，链式调用方式为：
 
