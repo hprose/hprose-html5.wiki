@@ -330,4 +330,4 @@ Hello world!
 
 而 `afterFilter.use` 添加的处理器所收到的 `request` 都是经过过滤器处理以后的，但它当中使用 `next` 方法返回的  `response` 是未经过过滤器处理的。
 
-关于 Hprose 中间件的更多用法，还可以参见 Hprose for Node.js 手册的相关内容。它们的实现是完全一样的。
+关于 Hprose 中间件的更多用法，还可以参见 [Hprose for Node.js 用户手册](https://github.com/hprose/hprose-nodejs/wiki)的相关内容。它们的实现是完全一样的。
