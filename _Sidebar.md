@@ -1,6 +1,4 @@
-**Hprose for HTML5 用户手册**
-
-**[[概述|Home]]**
+**[[Hprose for HTML5 用户手册|Home]]**
 
 **[[2.0 新特征]]**
 
