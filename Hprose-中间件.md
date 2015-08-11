@@ -1,6 +1,6 @@
 # 简介
 
-Hprose Filter 的功能虽然比较强大，可以将 Hprose 的功能进行扩展。但是有些功能使用它仍然难以实现，比如缓存。
+Hprose 过滤器的功能虽然比较强大，可以将 Hprose 的功能进行扩展。但是有些功能使用它仍然难以实现，比如缓存。
 
 为此，Hprose 2.0 引入了更加强大的中间件功能。Hprose 中间件不仅可以对输入输出的数据进行操作，它还可以对调用本身的参数和结果进行操作，甚至你可以跳过中间的执行步骤，或者完全由你来接管中间数据的处理。
 
@@ -263,7 +263,7 @@ client.batch.use(handler1)
 
 # 输入输出中间件
 
-输入输出中间件可以完全代替 Hprose Filter。使用输入输出中间件还是使用 Hprose Filter 完全看开发者喜好。
+输入输出中间件可以完全代替 Hprose 过滤器。使用输入输出中间件还是使用 Hprose 过滤器完全看开发者喜好。
 
 输入输出中间件的形式为：
 
@@ -288,7 +288,7 @@ function(request, context, next) {
 
 ## 跟踪调试
 
-下面我们来看一下 Hprose Filter 中的跟踪调试的例子在这里如何实现。
+下面我们来看一下 Hprose 过滤器中的跟踪调试的例子在这里如何实现。
 
 **client.js**
 ```javascript
@@ -318,16 +318,16 @@ Hello world!
 ```
 >
 
-这个结果跟使用 Hprose Filter 的例子的结果一模一样。
+这个结果跟使用 Hprose 过滤器的例子的结果一模一样。
 
-但是我们发现，这里使用 Hprose 中间件要写的代码比起 Hprose Filter 来要多一些。主要原因是在 Hprose 中间件中，返回的响应对象是 `promise` 对象，需要单独处理。而 Hprose Filter 则不需要。
+但是我们发现，这里使用 Hprose 中间件要写的代码比起 Hprose 过滤器来要多一些。主要原因是在 Hprose 中间件中，返回的响应对象是 `promise` 对象，需要单独处理。而 Hprose 过滤器则不需要。
 
-另外，因为这个例子中，我们没有使用 Filter 功能，因此使用 `beforeFilter.use` 方法或者 `afterFilter.use` 方法添加中间件处理器效果都是一样的。
+另外，因为这个例子中，我们没有使用过滤器功能，因此使用 `beforeFilter.use` 方法或者 `afterFilter.use` 方法添加中间件处理器效果都是一样的。
 
-但如果我们使用了 Filter 的话，那么 `beforeFilter.use` 添加的中间件处理器的 `request` 数据是未经过 Filter 处理的。Filter 的处理操作在 `next` 的最后一环中执行。`next` 返回的响应 `response` 是经过 Filter 处理的。
+但如果我们使用了过滤器的话，那么 `beforeFilter.use` 添加的中间件处理器的 `request` 数据是未经过过滤器处理的。过滤器的处理操作在 `next` 的最后一环中执行。`next` 返回的响应 `response` 是经过过滤器处理的。
 
-如果某个通过 `beforeFilter.use` 添加的中间件处理器跳过了 `next` 而直接返回了结果的话，则返回的 `response` 也是未经过 Filter 处理的。而且如果某个 `beforeFilter.use` 添加的中间件处理器跳过了 `next`，不但 Filter 不会执行，而且在它之后使用 `beforeFilter.use` 所添加的中间件处理器也不会执行，`afterFilter.use` 方法所添加的所有中间件处理器也都不会执行。
+如果某个通过 `beforeFilter.use` 添加的中间件处理器跳过了 `next` 而直接返回了结果的话，则返回的 `response` 也是未经过过滤器处理的。而且如果某个 `beforeFilter.use` 添加的中间件处理器跳过了 `next`，不但过滤器不会执行，而且在它之后使用 `beforeFilter.use` 所添加的中间件处理器也不会执行，`afterFilter.use` 方法所添加的所有中间件处理器也都不会执行。
 
-而 `afterFilter.use` 添加的处理器所收到的 `request` 都是经过 Filter 处理以后的，但它当中使用 `next` 方法返回的  `response` 是未经过 Filter 处理的。
+而 `afterFilter.use` 添加的处理器所收到的 `request` 都是经过过滤器处理以后的，但它当中使用 `next` 方法返回的  `response` 是未经过过滤器处理的。
 
 关于 Hprose 中间件的更多用法，还可以参见 Hprose for Node.js 手册的相关内容。它们的实现是完全一样的。
