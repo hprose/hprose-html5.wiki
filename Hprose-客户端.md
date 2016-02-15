@@ -1,8 +1,10 @@
 # 概述
 
-Hprose 2.0 for HTML5 支持多种底层网络协议绑定的客户端，比如：HTTP 客户端和 WebSocket 客户端。
+Hprose 2.0 for HTML5 支持多种底层网络协议绑定的客户端，比如：HTTP 客户端，TCP 客户端和 WebSocket 客户端。
 
 其中 HTTP 客户端支持跟 HTTP、HTTPS 绑定的 hprose 服务器通讯。
+
+TCP 客户端支持跟 TCP 绑定的 hprose 服务器通讯，并且支持全双工和半双工两种模式。
 
 WebSocket 客户端支持跟 ws、wss 绑定的 hprose 服务器通讯。
 
@@ -14,12 +16,13 @@ WebSocket 客户端支持跟 ws、wss 绑定的 hprose 服务器通讯。
 
 ## 使用构造器函数创建客户端
 
-`hprose.Client` 是一个抽象类，因此它不能作为构造器函数直接使用。如果你想创建一个具体的底层网络协议绑定的客户端，你可以将它作为父类，至于如何实现一个具体的底层网络协议绑定的客户端，这已经超出了本手册的内容范围，这里不做具体介绍，有兴趣的读者可以参考 `hprose.HttpClient` 和 `hprose.WebSocketClient` 这几个底层网络协议绑定客户端的实现源码。
+`hprose.Client` 是一个抽象类，因此它不能作为构造器函数直接使用。如果你想创建一个具体的底层网络协议绑定的客户端，你可以将它作为父类，至于如何实现一个具体的底层网络协议绑定的客户端，这已经超出了本手册的内容范围，这里不做具体介绍，有兴趣的读者可以参考 `hprose.HttpClient`、`hprose.TcpClient` 和 `hprose.WebSocketClient` 这几个底层网络协议绑定客户端的实现源码。
 
-`hprose.HttpClient` 和 `hprose.WebSocketClient` 这两个函数是可以直接使用的构造器函数。它们分别对应 http 客户端和 WebSocket 客户端。
+`hprose.HttpClient`、`hprose.TcpClient` 和 `hprose.WebSocketClient` 这三个函数是可以直接使用的构造器函数。它们分别对应 http 客户端、tcp 客户端和 WebSocket 客户端。
 
 ```javascript
 new hprose.HttpClient([uri[, functions[, settings]]]);
+new hprose.TcpClient([uri[, functions[, settings]]]);
 new hprose.WebSocketClient([uri[, functions[, settings]]]);
 ```
 
@@ -128,6 +131,7 @@ client.ready(function(proxy) {
 ```javascript
 hprose.Client.create(uri[, functions[, settings]]);
 hprose.HttpClient.create(uri[, functions[, settings]]);
+hprose.TcpClient.create(uri[, functions[, settings]]);
 hprose.WebSocketClient.create(uri[, functions[, settings]]);
 ```
 
@@ -150,6 +154,38 @@ HTTP 服务地址与普通的 URL 地址没有区别，支持 `http` 和 `https`
 ### WebSocket 服务地址格式
 
 除了协议从 `http` 改为 `ws`（或 `wss`） 以外，其它部分与 `http` 地址表示方式完全相同，这里不再详述。
+
+### TCP 服务地址格式
+
+```
+<protocol>://<ip>:<port>
+```
+
+`<ip>` 是服务器的 IP 地址，也可以是域名。
+
+`<port>` 是服务器的端口号，hprose 的 TCP 服务没有默认端口号，因此不可省略。
+
+`<protocol>` 表示协议，它可以为以下取值：
+
+* `tcp`
+* `tcp4`
+* `tcp6`
+* `tls`
+* `tcps`
+* `tcp4s`
+* `tcp6s`
+
+`tcp` 表示 tcp 协议，地址可以是 ipv6 地址，也可以是 ipv4 地址。
+
+`tcp4` 表示地址为 ipv4 的 tcp 协议。
+
+`tcp6` 表示地址为 ipv6 的 tcp 协议。
+
+`tls` 和 `tcps` 意义相同，表示安全的 tcp 协议，地址可以是 ipv6 地址，也可以是 ipv4 地址。如有必要，可设置客户端安全证书。
+
+`tcp4s` 表示地址为 ipv4 的安全的 tcp 协议。
+
+`tcp6s` 表示地址为 ipv6 的安全的 tcp 协议。
 
 # 客户端属性
 
