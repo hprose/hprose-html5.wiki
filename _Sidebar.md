@@ -185,6 +185,11 @@
     * [[批处理调用|Hprose 客户端#批处理调用]]
   * [[subscribe 方法|Hprose 客户端#subscribe 方法]]
   * [[unsubscribe 方法|Hprose 客户端#unsubscribe 方法]]
+* [[Hprose 的 TCP 客户端的特殊设置|Hprose 客户端#Hprose 的 TCP 客户端的特殊设置]]
+  * [[noDelay 属性|Hprose 客户端#noDelay 属性]]
+  * [[fullDuplex 属性|Hprose 客户端#fullDuplex 属性]]
+  * [[maxPoolSize 属性|Hprose 客户端#maxPoolSize 属性]]
+  * [[poolTimeout 属性|Hprose 客户端#poolTimeout 属性]]
 
 **[[Hprose 过滤器]]**
 * [[简介|Hprose 过滤器#简介]]
