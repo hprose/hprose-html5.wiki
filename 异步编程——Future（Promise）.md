@@ -313,12 +313,19 @@ hprose-html5.js 里面已经自动创建了全局的 `Promise` 实现，如果�
 
 具体使用方法可参见：[MDN: Promise.prototype.then()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/then)
 
+## done 方法
+
+跟 then 方法类似，但 done 方法没有返回值，不支持链式调用，因此在 done 方法的回调函数中，通常不会返回值。如果在 done 方法的回调中发生异常，会直接抛出，并且无法被捕获。
+
 ## catch 方法
 
 该方法是 `then(null, onRejected)` 的简化写法。
 
 具体使用方法可参见：[MDN: Promise.prototype.catch()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch)
 
+## fail 方法
+
+该方法是 `done(null, onRejected)` 的简化方法。
 
 ## catchError 方法
 
@@ -420,6 +427,18 @@ reject protobuf
 ```
 >
 
+## complete 方法
+
+该方法的回调函数 `oncomplete` 在不论成功还是失败的情况下都会执行，并且支持链式调用。相当于：`then(oncomplete, oncomplete)` 的简化写法。
+
+## always 方法
+
+该方法的回调函数 `oncomplete` 在不论成功还是失败的情况下都会执行，但不支持链式调用。相当于：`done(oncomplete, oncomplete)` 的简化写法。
+
+## fill 方法
+
+将当前 `promise` 对象的值充填到参数所表示的 `promise` 对象中。
+
 # Future 上的辅助方法
 
 ## isFuture 方法
@@ -441,6 +460,14 @@ Future.isPromise(obj)
 注意，该方法对其它符合 Promise/A+ 规范实现的 `thenable` 对象进行判断的返回值是 `false`。
 
 如果你需要一个 `promise` 对象，保险的做法是用 `Future.value()` 方法包装一下。
+
+## toPromise 方法
+
+```javascript
+Future.toPromise(obj)
+```
+
+如果 `obj` 是一个 `Promise` 对象，那么直接返回 `obj`，否则返回 `Future.value(obj)`。
 
 ## all 方法
 
@@ -871,6 +898,180 @@ log(Future.reduceRight(array, concat, Future.value([6, 7])));
 ```
 [ 4, 5, 2, 3, 0, 1 ]
 [ 6, 7, 4, 5, 2, 3, 0, 1 ]
+```
+>
+
+## indexOf 方法
+
+```javascript
+Future.indexOf(array, searchElement[, fromIndex])
+```
+
+该方法你可以认为是 `Array.indexOf` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。
+
+`searchElement` 的值也可以是一个 `promise` 对象。
+
+```javascript
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var array = [1, Future.value(2), Future.value(3)];
+
+log(Future.indexOf(array, 2));
+log(Future.indexOf(array, Future.value(3), 1));
+log(Future.indexOf(array, 1, 1));
+```
+
+输出结果为：
+
+>
+```
+1
+2
+-1
+```
+>
+
+## lastIndexOf 方法
+
+```javascript
+Future.lastIndexOf(array, searchElement[, fromIndex])
+```
+
+该方法你可以认为是 `Array.lastIndexOf` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。
+
+`searchElement` 的值也可以是一个 `promise` 对象。
+
+```javascript
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var array = [1, Future.value(2), Future.value(3)];
+
+log(Future.lastIndexOf(array, 2));
+log(Future.lastIndexOf(array, Future.value(3), 1));
+log(Future.lastIndexOf(array, 1, 1));
+```
+
+输出结果为：
+
+>
+```
+1
+-1
+0
+```
+>
+
+## includes 方法
+
+```javascript
+Future.includes(array, searchElement[, fromIndex])
+```
+
+该方法你可以认为是 `Array.includes` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。
+
+`searchElement` 的值也可以是一个 `promise` 对象。
+
+```javascript
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var array = [1, Future.value(2), Future.value(3)];
+
+log(Future.includes(array, 2));
+log(Future.includes(array, Future.value(3), 1));
+log(Future.includes(array, 1, 1));
+```
+
+输出结果为：
+
+>
+```
+true
+true
+false
+```
+>
+
+## find 方法
+
+```javascript
+Future.find(array, predicate[, thisArg])
+```
+
+该方法你可以认为是 `Array.find` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。`predicate` 是一个回调方法。
+
+```javascript
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isPrime(element, index, array) {
+  var start = 2;
+  while (start <= Math.sqrt(element)) {
+    if (element % start++ < 1) {
+      return false;
+    }
+  }
+  return element > 1;
+}
+
+var array1 = [4, Future.value(6), 8, Future.value(12)];
+var array2 = [4, Future.value(5), 7, Future.value(12)];
+
+log(Future.find(array1, isPrime));
+log(Future.find(array2, isPrime));
+```
+
+输出结果为：
+
+>
+```
+undefined
+5
+```
+>
+
+## findIndex 方法
+
+```javascript
+Future.findIndex(array, predicate[, thisArg])
+```
+
+该方法你可以认为是 `Array.findIndex` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。`predicate` 是一个回调方法。
+
+```javascript
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isPrime(element, index, array) {
+  var start = 2;
+  while (start <= Math.sqrt(element)) {
+    if (element % start++ < 1) {
+      return false;
+    }
+  }
+  return element > 1;
+}
+
+var array1 = [4, Future.value(6), 8, Future.value(12)];
+var array2 = [4, Future.value(5), 7, Future.value(12)];
+
+log(Future.findIndex(array1, isPrime));
+log(Future.findIndex(array2, isPrime));
+```
+
+输出结果为：
+
+>
+```
+-1
+1
 ```
 >
 
@@ -1408,5 +1609,174 @@ log(p.reduceRight(concat, Future.value([6, 7])));
 ```
 [ 4, 5, 2, 3, 0, 1 ]
 [ 6, 7, 4, 5, 2, 3, 0, 1 ]
+```
+>
+
+
+## indexOf 方法
+
+```javascript
+Future.prototype.indexOf(searchElement[, fromIndex])
+```
+
+该方法是 `Array.prototype.indexOf` 的 `promise` 版本。它与 `Array.prototype.indexOf` 的区别跟 `Future.indexOf` 和 `Array.indexOf` 的区别相同。
+
+```javascript
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var array = Future.value([1, Future.value(2), Future.value(3)]);
+
+log(array.indexOf(2));
+log(array.indexOf(Future.value(3), 1));
+log(array.indexOf(1, 1));
+```
+
+输出结果为：
+
+>
+```
+1
+2
+-1
+```
+>
+
+## lastIndexOf 方法
+
+```javascript
+Future.prototype.lastIndexOf(searchElement[, fromIndex])
+```
+
+该方法是 `Array.prototype.lastIndexOf` 的 `promise` 版本。它与 `Array.prototype.lastIndexOf` 的区别跟 `Future.lastIndexOf` 和 `Array.lastIndexOf` 的区别相同。
+
+```javascript
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var array = Future.value([1, Future.value(2), Future.value(3)]);
+
+log(array.lastIndexOf(2));
+log(array.lastIndexOf(Future.value(3), 1));
+log(array.lastIndexOf(1, 1));
+```
+
+输出结果为：
+
+>
+```
+1
+-1
+0
+```
+>
+
+## includes 方法
+
+```javascript
+Future.prototype.includes(searchElement[, fromIndex])
+```
+
+该方法是 `Array.prototype.includes` 的 `promise` 版本。它与 `Array.prototype.includes` 的区别跟 `Future.includes` 和 `Array.includes` 的区别相同。
+
+```javascript
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var array = Future.value([1, Future.value(2), Future.value(3)]);
+
+log(array.includes(2));
+log(array.includes(Future.value(3), 1));
+log(array.includes(1, 1));
+```
+
+输出结果为：
+
+>
+```
+true
+true
+false
+```
+>
+
+## find 方法
+
+```javascript
+Future.prototype.find(predicate[, thisArg])
+```
+
+该方法是 `Array.prototype.find` 的 `promise` 版本。它与 `Array.prototype.find` 的区别跟 `Future.find` 和 `Array.find` 的区别相同。
+
+```javascript
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isPrime(element, index, array) {
+  var start = 2;
+  while (start <= Math.sqrt(element)) {
+    if (element % start++ < 1) {
+      return false;
+    }
+  }
+  return element > 1;
+}
+
+var array1 = Future.value([4, Future.value(6), 8, Future.value(12)]);
+var array2 = Future.value([4, Future.value(5), 7, Future.value(12)]);
+
+log(array1.find(isPrime));
+log(array2.find(isPrime));
+```
+
+输出结果为：
+
+>
+```
+undefined
+5
+```
+>
+
+## findIndex 方法
+
+```javascript
+Future.prototype.findIndex(predicate[, thisArg])
+```
+
+该方法是 `Array.prototype.findIndex` 的 `promise` 版本。它与 `Array.prototype.findIndex` 的区别跟 `Future.findIndex` 和 `Array.findIndex` 的区别相同。
+
+```javascript
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isPrime(element, index, array) {
+  var start = 2;
+  while (start <= Math.sqrt(element)) {
+    if (element % start++ < 1) {
+      return false;
+    }
+  }
+  return element > 1;
+}
+
+var array1 = Future.value([4, Future.value(6), 8, Future.value(12)]);
+var array2 = Future.value([4, Future.value(5), 7, Future.value(12)]);
+
+log(array1.findIndex(isPrime));
+log(array2.findIndex(isPrime));
+```
+
+输出结果为：
+
+>
+```
+-1
+1
 ```
 >
