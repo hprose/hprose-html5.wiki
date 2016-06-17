@@ -113,7 +113,6 @@ var client = new hprose.HttpClient(uri, functions);
 如果省略的话，想要直接使用方法名调用需要在 `client` 对象的 `ready` 方法回调中才能使用，例如：
 
 ```javascript
-var hprose = require('hprose');
 var client = new hprose.HttpClient(uri);
 client.ready(function(proxy) {
     proxy.hello('world', function(result) {
@@ -315,7 +314,6 @@ client.useService(uri, functions);
 例如：
 
 ```javascript
-var hprose = require('hprose');
 var client = new hprose.HttpClient('http://www.hprose.com/example/', ['hello']);
 client.hello("World", function(result) { console.log(result); });
 ```
@@ -323,7 +321,6 @@ client.hello("World", function(result) { console.log(result); });
 跟下面的代码的效果完全相同。
 
 ```javascript
-var hprose = require('hprose');
 var client = new hprose.HttpClient();
 var proxy = client.useService('http://www.hprose.com/example/', ['hello']);
 proxy.hello("World", function(result) { console.log(result); });
@@ -406,7 +403,6 @@ client.invoke(name[, args[, onsuccess[, onerror[, settings]]]]);
 这样说明也许有些晦涩，让我们来看一个例子就清楚了：
 
 ```javascript
-var hprose = require('hprose');
 var BytesIO = hprose.BytesIO;
 var client = hprose.Client.create('http://www.hprose.com/example/', ['hello']);
 function onsuccess(result) {
@@ -434,7 +430,6 @@ client.hello("World", onsuccess, { mode: hprose.RawWithEndTag, sync: true });
 由于历史原因，为了兼容旧版本的 hprose 的写法，该设置也可以不写在 `settings` 对象中，例如上面程序还可以这样写：
 
 ```javascript
-var hprose = require('hprose');
 var BytesIO = hprose.BytesIO;
 var client = hprose.Client.create('http://www.hprose.com/example/', ['hello']);
 function onsuccess(result) {
@@ -453,7 +448,6 @@ client.hello("World", onsuccess, hprose.RawWithEndTag, { sync: true });
 该设置表示调用是否为引用参数传递方式。例如：
 
 ```javascript
-var hprose = require('hprose');
 var client = hprose.Client.create('http://www.hprose.com/example/',
                                  ['swapKeyAndValue']);
 var weeks = {
@@ -552,7 +546,6 @@ client.swapKeyAndValue(weeks, onsuccess, { byref: true });
 上面这些设置除了可以作为 `settings` 参数的属性传入以外，还可以在远程方法上直接进行属性设置，这些设置会成为 `settings` 参数的默认值。例如上面那个引用参数传递的例子还可以写成这样：
 
 ```javascript
-var hprose = require('hprose');
 var client = hprose.Client.create('http://www.hprose.com/example/',
                                  ['swapKeyAndValue']);
 var weeks = {
@@ -583,7 +576,6 @@ client.swapKeyAndValue(weeks);
 因为 invoke 方法的返回值是一个 `promise` 对象，因此它可以进行链式调用，例如：
 
 ```javascript
-var hprose = require('hprose');
 var client = hprose.Client.create('http://www.hprose.com/example/', ['sum']);
 client.sum(1, 2)
       .then(function(result) {
@@ -612,7 +604,6 @@ client.sum(1, 2)
 因此，上面的链式调用还可以直接简化为：
 
 ```javascript
-var hprose = require('hprose');
 var client = hprose.Client.create('http://www.hprose.com/example/', ['sum']);
 client.sum(client.sum(client.sum(1, 2), 3), 4).then(function(result) {
     console.log(result);
@@ -659,7 +650,6 @@ client.batch.end([settings]);
 通过这两个方法，可以实现批处理调用。例如：
 
 ```javascript
-var hprose = require('hprose');
 var BytesIO = hprose.BytesIO;
 var client = hprose.Client.create('http://www.hprose.com/example/', ['hello']);
 function onsuccess(result) {
