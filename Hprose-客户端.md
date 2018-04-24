@@ -123,7 +123,11 @@ client.ready(function(proxy) {
 
 因为当省略函数名列表时，客户端会向服务器端请求这个函数名列表，当获取到之后才会将这些函数绑定到客户端对象上。而获取的过程是异步的，因此需要使用 `ready` 方法。
 
-在省略函数名列表的情况下，对于 `user_add` 这样的方法，在旧版本中是不能使用 `user.add` 的方式调用的。但是从 hprose-html5 v2.0.35 版本之后，也可以使用 `user.add` 这种方式了。从 v2.0.36 版本之后，浏览器端可以通过浏览器内置的 `Proxy` 来实现动态代理，无需再通过网络获取远程方法列表，虽然 IE 系列浏览器和低版本 Safari 浏览器默认不支持 `Proxy`，但可以通过引入 [proxy-polyfill](https://github.com/GoogleChrome/proxy-polyfill) 来实现对 IE 和低版本 Safari 浏览器的支持。
+在省略函数名列表的情况下，对于 `user_add` 这样的方法，在旧版本中是不能使用 `user.add` 的方式调用的。
+
+但是从 hprose-html5 v2.0.35 版本之后，也可以使用 `user.add` 这种方式了。
+
+而且从 v2.0.36 版本之后，hprose-html5 已通过浏览器内置的 `Proxy` 实现了动态代理，无需再通过网络获取远程方法列表，虽然 IE 系列浏览器和低版本 Safari 浏览器默认不支持 `Proxy`，但可以通过引入 [proxy-polyfill](https://github.com/GoogleChrome/proxy-polyfill) 来实现对 IE 和低版本 Safari 浏览器的支持。
 
 ## 通过工厂方法 `create` 创建客户端
 
