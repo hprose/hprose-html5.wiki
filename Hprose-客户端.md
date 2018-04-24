@@ -127,7 +127,7 @@ client.ready(function(proxy) {
 
 但是从 hprose-html5 v2.0.35 版本之后，也可以使用 `user.add` 这种方式了。
 
-而且从 v2.0.36 版本之后，hprose-html5 已通过浏览器内置的 `Proxy` 实现了动态代理，无需再通过网络获取远程方法列表，虽然 IE 系列浏览器和低版本 Safari 浏览器默认不支持 `Proxy`，但可以通过引入 [proxy-polyfill](https://github.com/GoogleChrome/proxy-polyfill) 来实现对 IE 和低版本 Safari 浏览器的支持。
+而且从 v2.0.36 版本之后，hprose-html5 已通过浏览器内置的 `Proxy` 实现了动态代理，无需再通过网络获取远程方法列表，但是请注意，**IE 系列浏览器** 不支持此功能。
 
 ## 通过工厂方法 `create` 创建客户端
 
